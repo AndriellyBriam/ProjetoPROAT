@@ -7,21 +7,25 @@
   </ion-toolbar>
 </ion-header>
 
-
 <ion-content class="ion-padding">
 
   <ion-item>
-    <ion-label position="stacked">User name</ion-label>
-    <ion-input></ion-input>
+    <ion-label position="stacked">Nome</ion-label>
+    <ion-input [(ngModel)]="login"></ion-input>
   </ion-item>
 
   <ion-item>
-    <ion-label position="stacked">Password</ion-label>
-    <ion-input type="password"></ion-input>
+    <ion-label position="stacked">Senha</ion-label>
+    <ion-input type="password" [(ngModel)]="senha"></ion-input>
   </ion-item>
 
-  <ion-button expand="block">Login</ion-button>
-  <ion-button expand="block" fill="outline">Create account</ion-button>
-  <ion-button expand="block" fill="clear">Recovery password</ion-button>
+  <ion-button expand="block" (click)="loginUsuario()">Login</ion-button>
+
+  <ion-button expand="block" fill="outline"(click)="criarConta()">Criar conta
+  </ion-button>
+
+  <ion-button expand="block" (click)="recuperarSenha()">Recuperar senha</ion-button>
 
 </ion-content>
+
+
