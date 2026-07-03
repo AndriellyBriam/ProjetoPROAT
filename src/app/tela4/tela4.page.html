@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Tela 4</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-item>
+    <ion-label position="stacked">Nome</ion-label>
+    <ion-input [(ngModel)]="login"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Senha</ion-label>
+    <ion-input type="password" [(ngModel)]="senha"></ion-input>
+  </ion-item>
+
+  <ion-button expand="block" (click)="loginUsuario()">Login</ion-button>
+
+  <ion-button expand="block" fill="outline"(click)="criarConta()">Criar conta
+  </ion-button>
+
+  <ion-button expand="block" (click)="recuperarSenha()">Recuperar senha</ion-button>
+
+</ion-content>
+
+
