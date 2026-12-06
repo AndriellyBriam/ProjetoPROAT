@@ -1,0 +1,146 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Gerenciar Acesso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h2 class="ion-padding-start">Solicitações Pendentes</h2>
+
+@if (usuariosPendentes.length === 0) {
+  <div class="ion-text-center ion-padding">
+    <ion-icon name="checkmark-circle-outline" style="font-size: 48px; color: var(--ion-color-medium);"></ion-icon>
+    <p>Tudo em dia! Nenhuma solicitação pendente.</p>
+  </div>
+}
+
+@for (usuario of usuariosPendentes; track usuario.id) {
+  <ion-card class="ion-margin-bottom shadow-card">
+    <ion-item lines="none">
+      <ion-avatar slot="start">
+        <ion-icon name="person-circle-outline" style="font-size: 40px; color: var(--ion-color-primary);"></ion-icon>
+      </ion-avatar>
+      <ion-label>
+        <h2 style="font-weight: bold;">{{ usuario.nome }}</h2>
+        <p color="medium">{{ usuario.email }}</p>
+      </ion-label>
+      <ion-badge slot="end" color="warning">Pendente</ion-badge>
+    <ion-button slot="end" fill="clear" color="danger" size="small" (click)="excluirUsuario(usuario)" title="Excluir Usuário">
+          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+    
+    </ion-item>
+
+    <ion-card-content>
+      <div style="display: flex; gap: 10px;">
+        <ion-button expand="block" fill="outline" color="success" (click)="aceitarUsuario(usuario)" style="flex: 1;">
+          <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+          Aceitar
+        </ion-button>
+        <ion-button expand="block" fill="outline" color="danger" (click)="recusarUsuario(usuario)" style="flex: 1;">
+          <ion-icon name="close-outline" slot="start"></ion-icon>
+          Recusar
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+}
+
+  <ion-item-divider class="ion-margin-top"></ion-item-divider>
+
+  <h2 class="ion-margin-top">Administradores</h2>
+
+  @if (admins.length === 0) {
+    <div class="ion-text-center ion-padding">
+      <p>Nenhum administrador cadastrado.</p>
+    </div>
+  }
+
+  @for (usuario of admins; track usuario.id) {
+    <ion-card class="ion-margin-bottom">
+      <ion-item>
+        <ion-avatar slot="start">
+          <ion-icon name="shield-checkmark-outline" style="font-size: 32px; color: var(--ion-color-danger);"></ion-icon>
+        </ion-avatar>
+        <ion-label>
+          <h2 style="font-weight: bold;">{{ usuario.nome }}</h2>
+          <p>{{ usuario.email }}</p>
+        </ion-label>
+        <ion-badge color="danger" slot="end">Admin</ion-badge>
+      </ion-item>
+
+      <ion-card-content>
+        <ion-item>
+          <ion-select label="Cargo" [value]="usuario.role" (ionChange)="alterarCargo(usuario, $event.detail.value)">
+            <ion-select-option value="usuario">Usuário</ion-select-option>
+            <ion-select-option value="admin">Administrador</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item lines="none">
+          <ion-select label="Status" [value]="usuario.status" (ionChange)="alterarStatus(usuario, $event.detail.value)">
+            <ion-select-option value="pendente">Pendente</ion-select-option>
+            <ion-select-option value="aprovado">Aprovado</ion-select-option>
+            <ion-select-option value="recusado">Recusado</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+          <div style="display: flex; justify: flex-end; margin-top: 8px;">
+          <ion-button fill="clear" color="danger" size="small" (click)="excluirUsuario(usuario)">
+            <ion-icon name="trash-outline" slot="start"></ion-icon>
+            Excluir
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  }
+
+  <ion-item-divider class="ion-margin-top"></ion-item-divider>
+
+  <!-- ================= USUÁRIOS COMUNS ================= -->
+  <h2 class="ion-margin-top">Usuários Comuns</h2>
+
+  @if (usuariosComuns.length === 0) {
+    <div class="ion-text-center ion-padding">
+      <p>Nenhum usuário comum aprovado.</p>
+    </div>
+  }
+
+  @for (usuario of usuariosComuns; track usuario.id) {
+    <ion-card class="ion-margin-bottom">
+      <ion-item>
+        <ion-avatar slot="start">
+          <ion-icon name="person-outline" style="font-size: 32px; color: var(--ion-color-medium);"></ion-icon>
+        </ion-avatar>
+        <ion-label>
+          <h2 style="font-weight: bold;">{{ usuario.nome }}</h2>
+          <p>{{ usuario.email }}</p>
+        </ion-label>
+        <ion-badge color="medium" slot="end">Usuário</ion-badge>
+      <ion-button slot="end" fill="clear" color="danger" size="small" (click)="excluirUsuario(usuario)" title="Excluir Usuário">
+          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-item>
+
+      <ion-card-content>
+        <ion-item>
+          <ion-select label="Cargo" [value]="usuario.role" (ionChange)="alterarCargo(usuario, $event.detail.value)">
+            <ion-select-option value="usuario">Usuário</ion-select-option>
+            <ion-select-option value="admin">Administrador</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-item lines="none">
+          <ion-select label="Status" [value]="usuario.status" (ionChange)="alterarStatus(usuario, $event.detail.value)">
+            <ion-select-option value="pendente">Pendente</ion-select-option>
+            <ion-select-option value="aprovado">Aprovado</ion-select-option>
+            <ion-select-option value="recusado">Recusado</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+  }
+
+</ion-content>

@@ -1,0 +1,113 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/catalogo"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Meu Carrinho</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Carrinho Vazio -->
+  <div *ngIf="itens.length === 0" class="ion-text-center ion-padding">
+    <ion-icon name="cart-outline" style="font-size: 64px; color: #ccc;"></ion-icon>
+    <h3>Seu carrinho está vazio</h3>
+    <ion-button routerLink="/catalogo" fill="outline">Ver Catálogo</ion-button>
+  </div>
+
+ <!-- Lista de Itens -->
+  <ion-list *ngIf="itens.length > 0">
+    <ion-item *ngFor="let item of itens" class="item-carrinho">
+      <ion-thumbnail slot="start" *ngIf="item.flor?.imagem">
+        <img [src]="'http://localhost:3000' + item.flor?.imagem" />
+      </ion-thumbnail>
+
+      <ion-label>
+        <h2>{{ item.flor?.nome }}</h2>
+        <p>Preço Un.: R$ {{ item.flor?.preco | number:'1.2-2' }}</p>
+        <p><strong>Total: R$ {{ ((item.quantidade || 0) * (item.flor?.preco || 0)) | number:'1.2-2' }}</strong></p>
+      </ion-label>
+
+      <!-- Controles de Quantidade -->
+      <div slot="end" style="display: flex; align-items: center; gap: 6px;">
+        <ion-button size="small" fill="outline" color="medium" (click)="diminuirQuantidade(item)">
+          <ion-icon name="remove-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+        
+        <span style="min-width: 20px; text-align: center;"><strong>{{ item.quantidade }}</strong></span>
+        
+        <ion-button size="small" fill="outline" color="primary" (click)="aumentarQuantidade(item)">
+          <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+
+        <!-- Botão de Lixeira (Exclusão Direta) -->
+        <ion-button size="small" fill="clear" color="danger" (click)="confirmarRemocao(item)">
+          <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </div>
+    </ion-item>
+  </ion-list>
+
+  <!-- Seção de Entrega e Frete -->
+  <ion-card *ngIf="itens.length > 0" class="ion-margin-top">
+    <ion-card-header>
+      <ion-card-title size="small">Entrega & Frete</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      
+      <!-- Botão GPS -->
+      <ion-button expand="block" fill="outline" color="tertiary" (click)="obterLocalizacaoAtual()" class="ion-margin-bottom">
+        <ion-icon name="navigate-outline" slot="start"></ion-icon>
+        Usar minha localização atual (GPS)
+      </ion-button>
+
+      <div style="display: flex; align-items: center; margin: 8px 0;">
+        <hr style="flex: 1; border: 0.5px solid #eee;" />
+        <span style="padding: 0 8px; font-size: 12px; color: #888;">OU DIGITE O CEP</span>
+        <hr style="flex: 1; border: 0.5px solid #eee;" />
+      </div>
+
+      <!-- Input de CEP -->
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <ion-item lines="outlined" style="flex: 1;">
+          <ion-label position="floating">CEP</ion-label>
+          <ion-input [(ngModel)]="cep" placeholder="" maxlength="9"></ion-input>
+        </ion-item>
+
+        <ion-button (click)="calcularFrete()" [disabled]="calculandoFrete">
+          <ion-spinner name="crescent" *ngIf="calculandoFrete"></ion-spinner>
+          <span *ngIf="!calculandoFrete">Calcular</span>
+        </ion-button>
+      </div>
+
+      <!-- Exibição das Informações do Frete -->
+      <div *ngIf="valorFrete !== null" style="margin-top: 12px; font-size: 14px;">
+        <p *ngIf="enderecoFrete"><strong>Endereço:</strong> {{ enderecoFrete }}</p>
+        <p *ngIf="coordenadas"><strong>Coordenadas:</strong> {{ coordenadas.latitude | number:'1.4-4' }}, {{ coordenadas.longitude | number:'1.4-4' }}</p>
+        <p><strong>Valor do Frete:</strong> R$ {{ valorFrete | number:'1.2-2' }}</p>
+        <p><strong>Prazo estimado:</strong> {{ prazoEntrega }} dias úteis</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+
+<!-- Rodapé com Totais e Ação -->
+<ion-footer *ngIf="itens.length > 0">
+  <ion-toolbar class="ion-padding">
+    <div slot="start" style="display: flex; flex-direction: column; gap: 2px;">
+      <span style="font-size: 12px; color: #666;">Subtotal: R$ {{ calcularSubtotal() | number:'1.2-2' }}</span>
+      <span style="font-size: 12px; color: #666;" *ngIf="valorFrete !== null">
+        Frete: R$ {{ valorFrete | number:'1.2-2' }}
+      </span>
+      <strong style="font-size: 16px; color: #2dd36f;">
+        Total: R$ {{ calcularTotalGeral() | number:'1.2-2' }}
+      </strong>
+    </div>
+
+    <ion-button slot="end" color="success" (click)="finalizarPedido()">
+      Finalizar Pedido
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

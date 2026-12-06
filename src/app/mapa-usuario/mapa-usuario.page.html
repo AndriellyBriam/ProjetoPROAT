@@ -1,0 +1,88 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="transparent">
+    <ion-buttons slot="start">
+      <ion-menu-button class="btn-menu-flutuante-dark"></ion-menu-button>
+    </ion-buttons>
+    <ion-title color="primary">Navegação</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <!-- MAPA OCUPANDO 100% DA TELA -->
+  <div id="map"></div>
+
+  <!-- BOTÃO GPS -->
+  <ion-fab vertical="top" horizontal="end" slot="fixed" class="fab-gps">
+    <ion-fab-button color="dark" (click)="recarregarLocalizacao()">
+      <ion-icon name="locate" color="primary"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- CARD FLUTUANTE ESCURO NA PARTE INFERIOR -->
+  <div class="painel-flutuante-bottom">
+    <ion-card class="card-navegacao-dark">
+      <ion-card-content>
+        
+        <!-- MODO 1: SELEÇÃO DE DESTINO -->
+        <div *ngIf="!isRotaAtiva" class="container-selecao">
+          <ion-item lines="none" class="item-select-dark">
+            <ion-icon name="location" slot="start" color="primary"></ion-icon>
+            <ion-select 
+              label="Selecione uma floricultura" 
+              labelPlacement="floating" 
+              placeholder="Selecione a floricultura" 
+              (ionChange)="selecionarFloricultura($event)">
+                
+              <ion-select-option *ngFor="let f of listaFloriculturas" [value]="f">
+                {{ f.nome }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+        </div>
+
+        <!-- MODO 2: ROTA ATIVA / EXIBIÇÃO DE DISTÂNCIA E FRETE -->
+        <div *ngIf="isRotaAtiva" class="container-rota-ativa">
+          <div class="info-destinatario">
+            <ion-icon name="navigate-circle" color="success" class="icone-navegacao"></ion-icon>
+            <div>
+              <h2>{{ floriculturaSelecionada?.nome || 'Navegando para a floricultura' }}</h2>
+              <p>Siga o traçado no mapa</p>
+            </div>
+          </div>
+
+          <!-- DETALHES DE FRETE E DISTÂNCIA -->
+          <ion-grid class="ion-no-padding ion-margin-top">
+            <ion-row>
+              <ion-col size="6">
+                <ion-item lines="none" class="item-info-frete">
+                  <ion-icon name="map-outline" slot="start" color="secondary"></ion-icon>
+                  <ion-label>
+                    <p>Distância</p>
+                    <h3>{{ distanciaKm }} km</h3>
+                  </ion-label>
+                </ion-item>
+              </ion-col>
+              <ion-col size="6">
+                <ion-item lines="none" class="item-info-frete">
+                  <ion-icon name="cash-outline" slot="start" color="success"></ion-icon>
+                  <ion-label>
+                    <p>Valor do Frete</p>
+                    <h3>R$ {{ valorFrete | number:'1.2-2' }}</h3>
+                  </ion-label>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+          <ion-button color="danger" expand="block" shape="round" class="ion-margin-top" (click)="cancelarRota()">
+            <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+            Cancelar Rota
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>

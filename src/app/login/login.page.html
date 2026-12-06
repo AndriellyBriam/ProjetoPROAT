@@ -1,0 +1,81 @@
+<ion-content class="login-content">
+
+  <ion-grid class="login-container">
+    <ion-row class="login-card">
+      <ion-col>
+
+        <div class="logo-wrapper">
+          <img src="assets/Tulipas.jpeg" alt="Tulipas" class="logo-img">
+          <h1>Floriculturas</h1>
+          <p class="subtitle">
+            As tulipas são flores fascinantes que simbolizam o amor perfeito e a chegada da primavera. 
+            Faça seu login para gerenciar o catálogo e pedidos.
+          </p>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="formLogin()">
+  <ion-item>
+    <ion-label position="floating">E-mail</ion-label>
+    <ion-input type="text" formControlName="email"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="floating">Senha</ion-label>
+    <ion-input type="password" formControlName="senha"></ion-input>
+  </ion-item>
+
+  <ion-button type="submit" expand="block" color="dark" [disabled]="!loginForm.valid" class="btn-main">
+    <ion-icon slot="start" name="log-in-outline"></ion-icon>
+    Entrar
+  </ion-button>
+</form>
+
+        <div class="hr-divider"></div>
+
+        <div class="extra-actions">
+          <ion-button fill="clear" size="small" color="medium" id="open-modal-solicitacao">
+            Solicitar acesso
+          </ion-button>
+          
+          <ion-button fill="clear" size="small" color="medium" (click)="recuperarSenha()">
+            Esqueci minha senha
+          </ion-button>
+        </div>
+
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-modal trigger="open-modal-solicitacao" #modal>
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="light">
+          <ion-title>Solicitar Novo Acesso</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="modal.dismiss()">Fechar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <p style="text-align: center; color: var(--ion-color-medium);">
+          Insira seus dados abaixo. O sistema irá gerar uma senha provisória automática e notificará o administrador para liberação.
+        </p>
+
+        <ion-item class="ion-margin-top">
+          <ion-input label="Seu Nome Completo" labelPosition="stacked" type="text" [(ngModel)]="nomeRegistro" placeholder="Ex: Andrielly Briam"></ion-input>
+        </ion-item>
+
+        <ion-item class="ion-margin-top">
+          <ion-input label="Seu E-mail" labelPosition="stacked" type="email" [(ngModel)]="emailRegistro" placeholder="Ex: seuemail@gmail.com"></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" color="success" class="ion-margin-top" (click)="solicitarAcesso(); modal.dismiss()">
+          <ion-icon slot="start" name="mail-outline"></ion-icon>
+          Gerar Senha e Enviar Pedido
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

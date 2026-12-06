@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Gerenciar Floriculturas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Selecione uma unidade</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-select label="Unidades disponíveis" placeholder="Escolha uma floricultura..." 
+                    [(ngModel)]="floriculturaId" (ionChange)="carregarDetalhes()">
+          @for (f of listaFloriculturas; track f.id) {
+            <ion-select-option [value]="f.id">{{ f.nome }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+ @if (floriculturaId && floriculturaAtiva) {
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Editando: {{ floriculturaAtiva.nome }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-input label="Nome da Floricultura" [(ngModel)]="floriculturaAtiva.nome"></ion-input>
+      </ion-item>
+      
+      <ion-item>
+        <ion-input label="Telefone" [(ngModel)]="floriculturaAtiva.telefone"></ion-input>
+      </ion-item>
+      
+      <ion-item>
+        <ion-textarea label="Descrição" [(ngModel)]="floriculturaAtiva.descricao"></ion-textarea>
+      </ion-item>
+
+      <ion-button expand="block" color="primary" class="ion-margin-top" (click)="salvarAlteracoes()">
+        Salvar Alterações
+      </ion-button>
+
+      <ion-button expand="block" color="danger" class="ion-margin-top" (click)="excluirFloricultura()">
+        Excluir Floricultura
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+}

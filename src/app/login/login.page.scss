@@ -1,0 +1,86 @@
+.login-content {
+  --background: #121212;
+}
+
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  width: 95%;
+  max-width: 420px;
+  background: #1e1e1e;
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 4px 25px rgba(0,0,0,0.5);
+}
+
+.logo-wrapper {
+  text-align: center;
+  margin-bottom: 25px;
+
+  .logo-img {
+    width: 100%;
+    height: 160px;
+    border-radius: 12px; // Bordas levemente arredondadas para fotos horizontais
+    margin-bottom: 15px;
+    object-fit: cover; // Garante que a foto preencha o espaço sem distorcer
+    border: 1px solid #333;
+  }
+
+  h1 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    color: #b0b0b0;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 10px;
+    padding: 0 10px;
+  }
+}
+
+ion-item {
+  margin-bottom: 15px;
+  --background: #2a2a2a;
+  border-radius: 10px;
+  --highlight-background: #ffffff;
+}
+
+ion-label {
+  color: #a0a0a0 !important;
+}
+
+ion-input {
+  color: white;
+}
+
+.btn-main {
+  margin-top: 20px;
+  --border-radius: 10px;
+}
+
+.hr-divider {
+  height: 1px;
+  background: #2a2a2a;
+  margin: 20px 0;
+}
+
+.extra-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  ion-button {
+    font-size: 13px;
+  }
+}

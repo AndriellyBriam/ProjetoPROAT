@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/catalogo"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Meus Pedidos Antigos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div *ngIf="historicoPedidos.length === 0" class="ion-text-center ion-padding">
+    <ion-icon name="receipt-outline" style="font-size: 64px; color: #ccc;"></ion-icon>
+    <p>Você ainda não realizou nenhum pedido.</p>
+  </div>
+
+  <ion-card *ngFor="let pedido of historicoPedidos">
+    <ion-card-header>
+      <ion-card-title>Pedido #{{ pedido.id }}</ion-card-title>
+      <ion-card-subtitle>
+        Data: {{ pedido.created_at | date:'dd/MM/yyyy HH:mm' }}
+      </ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list lines="none">
+        <ion-item *ngFor="let item of pedido.itens">
+          <ion-label>
+            <h3>{{ item.quantidade }}x {{ item.nome }}</h3>
+            <p>Preço Un.: R$ {{ item.preco_unitario | number:'1.2-2' }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <div class="ion-margin-top" style="display: flex; justify-content: space-between; align-items: center;">
+        <ion-badge color="success">{{ pedido.status | uppercase }}</ion-badge>
+        <h2>Total: R$ {{ pedido.subtotal | number:'1.2-2' }}</h2>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

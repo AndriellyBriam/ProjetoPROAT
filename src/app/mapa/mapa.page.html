@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Mapa de Floriculturas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div id="map"></div>
+
+  <div class="painel-conteudo">
+    
+    <ion-card class="card-mapa">
+      <ion-card-content>
+        <ion-item lines="none" class="input-item">
+          <ion-input type="text" [(ngModel)]="nome" placeholder="Nome da Floricultura"></ion-input>
+        </ion-item>
+
+        <div class="botoes-lado-a-lado">
+          <ion-button size="small" color="secondary" (click)="capturarCoordenadasGPS()">
+            Capturar Local
+          </ion-button>
+          <ion-button size="small" color="success" (click)="salvarFloricultura()">
+            Gravar
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+</ion-content>

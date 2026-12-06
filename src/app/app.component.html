@@ -1,33 +1,79 @@
 <ion-app>
-  <ion-split-pane contentId="main-content">
-    <ion-menu contentId="main-content" type="overlay">
-      <ion-content>
-        <ion-list id="inbox-list">
-          <ion-list-header>Inbox</ion-list-header>
-          <ion-note>hi&#64;ionicframework.com</ion-note>
+  <ion-menu contentId="main-content" type="overlay" *ngIf="isLoggedIn()">
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>MENU</ion-title>
+      </ion-toolbar>
+    </ion-header>
 
-          @for (p of appPages; track p; let i = $index) {
-            <ion-menu-toggle auto-hide="false">
-              <ion-item routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
-                <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
-                <ion-label>{{ p.title }}</ion-label>
-              </ion-item>
-            </ion-menu-toggle>
-          }
-        </ion-list>
+    <ion-content>
+      <ion-list>
 
-        <ion-list id="labels-list">
-          <ion-list-header>Labels</ion-list-header>
-
-          @for (label of labels; track label) {
-            <ion-item lines="none">
-              <ion-icon aria-hidden="true" slot="start" ios="bookmark-outline" md="bookmark-sharp"></ion-icon>
-              <ion-label>{{ label }}</ion-label>
+        <div *ngIf="isUsuario()">
+          <ion-menu-toggle auto-hide="false">
+            <ion-item button routerLink="/usuario" routerLinkActive="selected" routerDirection="root" lines="none">
+              <ion-icon name="home-outline" slot="start"></ion-icon>
+              <ion-label>Início</ion-label>
             </ion-item>
-          }
-        </ion-list>
-      </ion-content>
-    </ion-menu>
-    <ion-router-outlet id="main-content"></ion-router-outlet>
-  </ion-split-pane>
+          </ion-menu-toggle>
+
+            <ion-menu-toggle auto-hide="false">
+        <ion-item routerLink="/catalogo" routerDirection="root" lines="none">
+          <ion-icon slot="start" name="storefront-outline"></ion-icon>
+          <ion-label>Catálogo de Flores</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+          <ion-menu-toggle auto-hide="false">
+            <ion-item button routerLink="/mapa-usuario" routerLinkActive="selected" routerDirection="root" lines="none">
+              <ion-icon name="map-outline" slot="start"></ion-icon>
+              <ion-label>Mapa de Floriculturas</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </div>
+
+        <div *ngIf="isAdmin()">
+
+          <ion-menu-toggle auto-hide="false">
+            <ion-item button routerLink="/permicoes" routerLinkActive="selected" routerDirection="root" lines="none">
+              <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
+              <ion-label>Permissões</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+             <ion-menu-toggle auto-hide="false">
+            <ion-item button routerLink="/floricultura" routerLinkActive="selected" routerDirection="root" lines="none">
+              <ion-icon name="storefront-outline" slot="start"></ion-icon>
+              <ion-label>Gerenciar Floriculturas</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+
+          <ion-menu-toggle auto-hide="false">
+  <ion-item button routerLink="/flores-admin" routerLinkActive="selected" routerDirection="root" lines="none">
+    <ion-icon name="flower-outline" slot="start"></ion-icon>
+    <ion-label>Gerenciar Flores</ion-label>
+  </ion-item>
+</ion-menu-toggle>
+            
+
+          <ion-menu-toggle auto-hide="false">
+            <ion-item button routerLink="/mapa-admin" routerLinkActive="selected" routerDirection="root" lines="none">
+              <ion-icon name="map-outline" slot="start"></ion-icon>
+              <ion-label>Mapa de Floriculturas</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </div>
+
+        <ion-item-divider></ion-item-divider>
+
+        <ion-item button (click)="logout()" lines="none" class="ion-margin-top">
+          <ion-icon name="log-out-outline" slot="start" color="danger"></ion-icon>
+          <ion-label color="danger">Sair</ion-label>
+        </ion-item>
+
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+
+  <ion-router-outlet id="main-content"></ion-router-outlet>
 </ion-app>

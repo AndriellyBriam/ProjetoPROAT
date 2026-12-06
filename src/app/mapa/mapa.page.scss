@@ -1,0 +1,63 @@
+/* --- 1. Ocultação total do painel de instruções --- */
+.leaflet-routing-container,
+.leaflet-routing-alt,
+.leaflet-routing-icon {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+
+/* --- 2. Layout do Mapa --- */
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+/* --- 3. Cards e Painéis --- */
+.card-mapa {
+  margin: 0;
+  --background: #ffffff;
+  
+  ion-card-content {
+    padding: 13px;
+  }
+}
+
+.painel-conteudo {
+  position: absolute;
+  bottom: 22px;
+  right: 22px;
+  z-index: 1000;
+  width: 420px;
+}
+
+.btn-cancelar-container {
+  position: absolute;
+  bottom: 20px;
+  left: 10px;
+  right: 10px;
+  z-index: 1000;
+}
+
+/* --- 4. Inputs e Botões --- */
+.input-item {
+  --min-height: 32px;
+  font-size: 13px;
+}
+
+.botoes-lado-a-lado {
+  display: flex;
+  gap: 16px;
+  margin-top: 6px;
+
+  ion-button {
+    flex: 1;
+    margin: 0;
+    font-size: 11px;
+    --padding-start: 4px;
+    --padding-end: 4px;
+  }
+}

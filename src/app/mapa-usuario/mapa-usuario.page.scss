@@ -1,0 +1,88 @@
+#map {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+// Botão do Menu Flutuante Escuro
+.btn-menu-flutuante-dark {
+  background: #1e1e1e;
+  border-radius: 50%;
+  margin-left: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+// Botão GPS
+.fab-gps {
+  margin-top: 56px;
+  z-index: 10;
+
+  ion-fab-button {
+    --background: #1e1e1e;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+}
+
+// Painel Flutuante Inferior Escuro
+.painel-flutuante-bottom {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 0 8px;
+
+  .card-navegacao-dark {
+    border-radius: 20px;
+    background: rgba(30, 30, 30, 0.95); // Fundo escuro
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    ion-card-content {
+      padding: 16px;
+    }
+  }
+
+  // Caixa de seleção estilizada para fundo escuro
+  .item-select-dark {
+    --background: #2a2a2a;
+    --color: #ffffff;
+    --placeholder-color: #a0a0a0;
+    --border-radius: 12px;
+    margin-top: 4px;
+
+    ion-select {
+      --placeholder-color: #a0a0a0;
+      color: #ffffff;
+    }
+  }
+
+  .container-rota-ativa {
+    .info-destinatario {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .icone-navegacao {
+        font-size: 36px;
+      }
+
+      h2 {
+        font-size: 1rem;
+        font-weight: bold;
+        margin: 0;
+        color: #ffffff;
+      }
+
+      p {
+        margin: 2px 0 0 0;
+        font-size: 0.85rem;
+        color: #a0a0a0;
+      }
+    }
+  }
+}

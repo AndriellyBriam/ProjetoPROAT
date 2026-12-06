@@ -1,0 +1,89 @@
+.bg-dark-theme {
+  --background: #121212;
+  color: #ffffff;
+}
+
+
+
+.searchbar-dark {
+  --background: #1e1e1e;
+  --color: #ffffff;
+  --placeholder-color: #a0a0a0;
+  --icon-color: #a0a0a0;
+  --clear-button-color: #a0a0a0;
+  padding-bottom: 0;
+}
+
+.item-select-dark {
+  --background: #1e1e1e;
+  --color: #ffffff;
+  --border-radius: 8px;
+  margin: 0 8px 8px 8px;
+
+  ion-select {
+    color: #ffffff;
+  }
+}
+
+.flor-card-dark {
+  background: #1e1e1e;
+  color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  .imagem-container {
+    width: 100%;
+    height: 180px;
+    background-color: #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sem-imagem ion-icon {
+      font-size: 64px;
+      color: #555555;
+    }
+  }
+
+  ion-card-title {
+    color: #ffffff;
+    font-size: 1.2rem;
+  }
+
+  .cor-texto {
+    color: #b0b0b0;
+  }
+
+  .preco-estoque {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+
+    .preco {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
+.icone-vazio {
+  font-size: 64px;
+  color: #555555;
+}
+
+.texto-vazio {
+  color: #888888;
+}

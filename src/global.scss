@@ -17,6 +17,9 @@
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
+@import 'leaflet/dist/leaflet.css';
+@import '~leaflet/dist/leaflet.css';
+@import '~leaflet-routing-machine/dist/leaflet-routing-machine.css';
 
 /* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
@@ -35,3 +38,26 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+/* Força a remoção de espaço e visibilidade do painel de instruções */
+.leaflet-routing-container {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  top: -9999px !important; /* Joga o elemento para fora da tela */
+}
+
+/* ver o quadro todo preto: */
+/*
+.leaflet-routing-container {
+  display: block !important;
+  background-color: #000 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+}
+*/
+body {
+  background: #121212;
+  color: white;
+}
+
